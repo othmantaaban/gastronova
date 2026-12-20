@@ -1,0 +1,144 @@
+// -----------------------------------------------------------------------------
+// Design tokens
+// -----------------------------------------------------------------------------
+// Application-level tokens are exposed as CSS custom properties so they can be
+// reused by PrimeVue, hand-authored layout components and ECharts tooling.
+// PrimeVue component tokens remain centralised in config/primevue.ts.
+$bp-mobile: 640px;
+$bp-tablet: 900px;
+$bp-desktop: 1200px;
+$bp-wide: 1440px;
+
+:root {
+    color-scheme: light;
+
+    // No PrimeVue token for font family, so these stay custom
+    --app-font:
+        'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system,
+        sans-serif;
+    --app-font-display: var(--app-font);
+
+    // Backgrounds and surfaces
+    --app-bg: var(--p-surface-100);
+    --app-bg-glow: color-mix(in srgb, var(--p-primary-color) 8%, transparent);
+    --app-bg-glow-secondary: color-mix(in srgb, var(--p-blue-600) 5%, transparent);
+
+    --app-surface: var(--p-content-background);
+    --app-surface-muted: var(--p-surface-50);
+    --app-surface-hover: var(--p-content-hover-background);
+    --app-surface-inset: var(--p-surface-50);
+
+    --app-sidebar: var(--p-content-background);
+    --app-sidebar-muted: var(--p-surface-50);
+
+    // Borders
+    --app-border: var(--p-content-border-color);
+    --app-border-strong: var(--p-surface-300);
+    --app-border-subtle: var(--p-surface-100);
+
+    // Text
+    --app-text: var(--p-text-color);
+    --app-text-muted: var(--p-text-muted-color);
+    --app-text-subtle: var(--p-surface-400);
+    --app-text-inverse: var(--p-surface-0);
+
+    // Primary
+    --app-primary: var(--p-primary-color);
+    --app-primary-hover: var(--p-primary-hover-color);
+    --app-primary-active: var(--p-primary-active-color);
+    --app-primary-soft: var(--p-highlight-background);
+    --app-primary-soft-strong: var(--p-highlight-focus-background);
+    --app-primary-contrast: var(--p-primary-contrast-color);
+
+    // Status colors (PrimeVue exposes the palette, not semantic status tokens)
+    --app-success: var(--p-emerald-600);
+    --app-success-soft: var(--p-emerald-50);
+    --app-warning: var(--p-amber-600);
+    --app-warning-soft: var(--p-amber-50);
+    --app-danger: var(--p-red-600);
+    --app-danger-soft: var(--p-red-50);
+    --app-info: var(--p-blue-600);
+    --app-info-soft: var(--p-blue-50);
+
+    // Charts
+    --app-chart-1: var(--p-primary-color);
+    --app-chart-2: var(--p-blue-600);
+    --app-chart-3: var(--p-amber-600);
+    --app-chart-4: var(--p-red-600);
+    --app-chart-5: var(--p-violet-600);
+    --app-chart-6: var(--p-slate-500);
+
+    // Overlays
+    --app-header-bg: color-mix(in srgb, light-dark(var(--p-surface-50), var(--p-surface-800)) 78%, transparent);
+    --app-scrim: var(--p-mask-background);
+
+    // Radius: PrimeVue scale is none 0 / xs 2px / sm 4px / md 6px / lg 8px / xl 12px
+    --app-radius-shell: 24px; // above your scale, keep hardcoded
+    --app-radius-card: var(--p-border-radius-xl);    // 18px, exact match
+    --app-radius-control: var(--p-border-radius-md); // 10px (was 11px)
+    --app-radius-small: var(--p-border-radius-sm);   // 7px (was 8px)
+    --app-radius-pill: 999px;
+
+    // Shadows
+    --app-shadow-shell:
+        0 1px 1px rgba(15, 23, 42, 0.03),
+        0 28px 70px -38px rgba(15, 23, 42, 0.3);
+    --app-shadow-card:
+        0 1px 2px rgba(15, 23, 42, 0.03),
+        0 18px 40px -32px rgba(15, 23, 42, 0.22);
+    --app-shadow-popover: var(--p-overlay-popover-shadow);
+
+    // Layout
+    --app-header-height: 70px;
+    --app-sidebar-width: 250px;
+    --app-sidebar-collapsed: 60px;
+    --app-content-max: 1640px;
+
+    // Motion (PrimeVue's --p-transition-duration is 0.2s by default)
+    --app-transition-fast: 150ms ease;
+    --app-transition: var(--p-transition-duration) ease;
+    --app-transition-slow: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// Only tokens that PrimeVue does not already switch on its own
+.app-dark {
+    color-scheme: dark;
+
+    --app-bg: var(--p-surface-900);
+    --app-bg-glow-secondary: color-mix(in srgb, var(--p-blue-400) 4%, transparent);
+
+    --app-surface-muted: var(--p-content-hover-background);     // #f8fafc / #111b28
+    --app-surface-hover: var(--p-form-field-filled-hover-background); // #f1f5f9 / #16212d
+    --app-surface-inset: var(--p-surface-950);
+    --app-sidebar-muted: var(--p-surface-800);
+
+
+
+    --app-border-strong: var(--p-form-field-border-color);       // #cbd5e1 / #263548
+    --app-border-subtle: var(--p-surface-800);
+
+    --app-text-subtle: var(--p-surface-500);
+    --app-text-inverse: var(--p-surface-950);
+
+    --app-success: var(--p-emerald-400);
+    --app-success-soft: color-mix(in srgb, var(--p-emerald-400) 12%, transparent);
+    --app-warning: var(--p-amber-400);
+    --app-warning-soft: color-mix(in srgb, var(--p-amber-400) 12%, transparent);
+    --app-danger: var(--p-red-400);
+    --app-danger-soft: color-mix(in srgb, var(--p-red-400) 12%, transparent);
+    --app-info: var(--p-blue-400);
+    --app-info-soft: color-mix(in srgb, var(--p-blue-400) 12%, transparent);
+
+    --app-chart-2: var(--p-blue-400);
+    --app-chart-3: var(--p-amber-400);
+    --app-chart-4: var(--p-red-400);
+    --app-chart-5: var(--p-violet-400);
+    --app-chart-6: var(--p-slate-400);
+
+    --app-shadow-shell:
+        0 1px 0 rgba(255, 255, 255, 0.02),
+        0 34px 80px -42px rgba(0, 0, 0, 0.8);
+    --app-shadow-card:
+        0 1px 0 rgba(255, 255, 255, 0.02),
+        0 20px 45px -34px rgba(0, 0, 0, 0.62);
+}

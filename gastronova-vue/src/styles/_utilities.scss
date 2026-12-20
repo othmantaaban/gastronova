@@ -1,0 +1,91 @@
+@use 'tokens' as *;
+
+.u-flex {
+    display: flex;
+}
+
+.u-inline-flex {
+    display: inline-flex;
+}
+
+.u-items-center {
+    align-items: center;
+}
+
+.u-justify-between {
+    justify-content: space-between;
+}
+
+.u-flex-column {
+    flex-direction: column;
+}
+
+.u-flex-wrap {
+    flex-wrap: wrap;
+}
+
+.u-gap-1 {
+    gap: 4px;
+}
+
+.u-gap-2 {
+    gap: 8px;
+}
+
+.u-gap-3 {
+    gap: 12px;
+}
+
+.u-w-full {
+    width: 100%;
+}
+
+.u-nowrap {
+    white-space: nowrap;
+}
+
+.u-muted {
+    color: var(--app-text-muted);
+}
+
+.u-subtle {
+    color: var(--app-text-subtle);
+}
+
+.u-text-right {
+    text-align: right;
+}
+
+.u-text-center {
+    text-align: center;
+}
+
+.u-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.u-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: $bp-mobile) {
+    .u-hidden-mobile {
+        display: none !important;
+    }
+}
+
+@media (min-width: ($bp-mobile + 1)) {
+    .u-hidden-desktop {
+        display: none !important;
+    }
+}

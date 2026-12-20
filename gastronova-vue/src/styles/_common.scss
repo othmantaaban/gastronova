@@ -1,0 +1,69 @@
+@use 'tokens' as *;
+
+.empty-state {
+    display: grid;
+    place-items: center;
+    gap: 8px;
+    padding: 54px 24px;
+    text-align: center;
+}
+
+.empty-state__icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 4px;
+    color: var(--app-primary);
+    font-size: 21px;
+    background: var(--app-primary-soft);
+    border-radius: 17px;
+}
+
+.empty-state__title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.empty-state__description {
+    max-width: 470px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--app-text-muted);
+}
+
+.empty-state__action {
+    margin-top: 10px;
+}
+
+.base-chart {
+    width: 100%;
+    min-height: 120px;
+}
+
+.text-muted {
+    color: var(--app-text-muted);
+}
+
+.text-subtle {
+    color: var(--app-text-subtle);
+}
+
+.text-primary {
+    color: var(--app-primary);
+}
+
+.text-danger {
+    color: var(--app-danger);
+}
+
+@media (max-width: $bp-mobile) {
+    .empty-state {
+        padding: 38px 16px;
+    }
+
+    .empty-state__title {
+        font-size: 15px;
+    }
+}

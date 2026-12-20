@@ -1,0 +1,236 @@
+@use 'tokens' as *;
+
+// PrimeVue is configured through the ForgePreset in config/primevue.ts.
+// These rules only align PrimeVue's surfaces with the application shell tokens.
+
+.p-card {
+    // color: var(--app-text);
+    // background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    // border-radius: var(--app-radius-card);
+}
+
+.p-card .p-card-body {
+    // padding: 1.25rem;
+}
+
+.p-card .p-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.p-card .p-card-subtitle {
+    font-size: 11.5px;
+}
+
+.p-button {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+
+.p-button .p-button-icon {
+    font-size: 12px;
+}
+
+.p-button.p-button-sm {
+    font-size: 11.5px;
+}
+
+.p-button.p-button-text {
+    // color: var(--app-text-muted);
+}
+
+.p-button.p-button-text:not(:disabled):hover {
+    // color: var(--app-text);
+    // background: var(--app-surface-hover);
+}
+
+.p-button.p-button-outlined.p-button-secondary {
+    color: var(--app-text);
+    background: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+.p-button.p-button-outlined.p-button-secondary:not(:disabled):hover {
+    color: var(--app-text);
+    background: var(--app-surface-muted);
+    border-color: var(--app-border-strong);
+}
+
+.p-inputtext {
+    font-size: 12.5px;
+}
+
+.p-inputtext::placeholder {
+    color: var(--app-text-subtle);
+}
+
+.p-select {
+    background: var(--app-surface);
+    border-color: var(--app-border);
+}
+
+.p-select:not(.p-disabled):hover {
+    border-color: var(--app-border-strong);
+}
+
+.p-select-label {
+    padding: 0.55rem 0.75rem;
+    font-size: 12px;
+    color: var(--app-text);
+}
+
+.p-select-overlay {
+    border-radius: 12px;
+}
+
+.p-select-option {
+    font-size: 12px;
+}
+
+.p-tag {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+}
+
+.p-tag.p-tag-rounded {
+    border-radius: 999px;
+}
+
+.p-avatar {
+    font-weight: 700;
+}
+
+.p-datatable {
+    font-size: 12px;
+    background: transparent;
+}
+
+.p-datatable .p-datatable-header {
+    padding: 0;
+    background: transparent;
+    border: 0;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+    background: transparent;
+    border-color: var(--app-border-subtle);
+}
+
+.p-datatable .p-datatable-tbody > tr {
+    color: var(--app-text);
+    background: transparent;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+    border-color: var(--app-border-subtle);
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+    background: var(--app-surface-hover);
+}
+
+.p-datatable .p-sortable-column-icon {
+    font-size: 9px;
+    color: var(--app-text-subtle);
+}
+
+.p-datatable .p-paginator {
+    padding: 12px 4px 2px;
+    background: transparent;
+    border-color: var(--app-border-subtle);
+}
+
+.p-paginator .p-paginator-page,
+.p-paginator .p-paginator-next,
+.p-paginator .p-paginator-prev,
+.p-paginator .p-paginator-first,
+.p-paginator .p-paginator-last {
+    min-width: 28px;
+    height: 28px;
+    font-size: 11px;
+    border-radius: 8px;
+}
+
+.p-dialog {
+    color: var(--app-text);
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: var(--app-radius-card);
+}
+
+.p-dialog .p-dialog-header,
+.p-dialog .p-dialog-content,
+.p-dialog .p-dialog-footer {
+    // color: var(--app-text);
+    // background: var(--app-surface);
+}
+
+.p-dialog .p-dialog-header {
+    // border-bottom: 1px solid var(--app-border-subtle);
+}
+
+.p-dialog .p-dialog-title {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.p-popover {
+    color: var(--app-text);
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    box-shadow: var(--app-shadow-popover);
+}
+
+.p-menu {
+    // padding: 5px;
+    // color: var(--app-text);
+    // background: var(--app-surface);
+    // border: 1px solid var(--app-border);
+    // box-shadow: var(--app-shadow-popover);
+}
+
+.p-menu .p-menu-item-link {
+    // padding: 8px 9px;
+    // font-size: 12px;
+    // border-radius: 8px;
+}
+
+.p-menu .p-menu-item-link:hover {
+    background: var(--app-surface-hover);
+}
+
+.p-menu .p-menu-item.p-disabled .p-menu-item-link {
+    opacity: 0.68;
+}
+
+.p-menu .p-menu-separator {
+    margin: 4px;
+    border-color: var(--app-border-subtle);
+}
+
+.p-toast .p-toast-message {
+    border-radius: 12px;
+    box-shadow: var(--app-shadow-popover);
+}
+
+.p-toast .p-toast-message-content {
+    padding: 11px 13px;
+}
+
+.p-toast .p-toast-summary {
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.p-toast .p-toast-detail {
+    margin-top: 2px;
+    font-size: 11px;
+}
+
+.p-tooltip .p-tooltip-text {
+    font-size: 10px;
+}

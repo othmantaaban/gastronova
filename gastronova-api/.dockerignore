@@ -1,0 +1,15 @@
+node_modules
+.medusa
+.cache
+dist
+.env
+.env.*
+!.env.example
+.git
+*.log
+*.tar.gz
+docs
+scripts
+README.md
+Dockerfile
+docker-compose*.yml

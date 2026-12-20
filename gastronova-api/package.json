@@ -1,0 +1,49 @@
+{
+  "name": "gastronova-api",
+  "version": "1.0.0",
+  "description": "GastroNova backend API: Medusa v2 commerce core + Express API layer",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "medusa build",
+    "build:nocheck": "node -e \"const fs=require('fs'),p=require('path');const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):e.name.endsWith('.ts')&&!e.name.endsWith('.d.ts')?[path.join(d,e.name)]:[]);const tag='// @ts-nocheck\\n';const files=walk('src');try{for(const f of files){const c=fs.readFileSync(f,'utf8');if(!c.startsWith(tag))fs.writeFileSync(f,tag+c);}require('child_process').execSync('medusa build',{stdio:'inherit'});}finally{for(const f of files){const c=fs.readFileSync(f,'utf8');if(c.startsWith(tag))fs.writeFileSync(f,c.slice(tag.length));}}\"",
+    "dev": "medusa develop",
+    "start": "medusa start",
+    "db:migrate": "medusa db:migrate",
+    "db:generate": "medusa db:generate gastronova",
+    "seed": "medusa exec ./src/scripts/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "python3 scripts/explore.py",
+    "docs:build": "python3 scripts/explore.py && python3 scripts/build_docs.py"
+  },
+  "dependencies": {
+    "@medusajs/admin-sdk": "2.23.2",
+    "@medusajs/cli": "2.23.2",
+    "@medusajs/framework": "2.23.2",
+    "@medusajs/medusa": "2.23.2",
+    "@mikro-orm/core": "6.6.17",
+    "@mikro-orm/knex": "6.6.17",
+    "@mikro-orm/migrations": "6.6.17",
+    "@mikro-orm/postgresql": "6.6.17",
+    "awilix": "^8.0.1",
+    "cors": "^2.8.5",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.5.0",
+    "pg": "^8.13.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.7.28",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^20.12.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2"
+  }
+}

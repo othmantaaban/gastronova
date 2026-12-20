@@ -1,0 +1,105 @@
+# GastroNova — full local stack:   docker compose up --build
+#   postgres : PostgreSQL 16 (data persisted in the `pgdata` volume)
+#   api      : Medusa + Express API on http://localhost:9000  (migrations run automatically)
+#   pgadmin  : optional DB UI on http://localhost:5050   (docker compose --profile tools up)
+#
+# Every value below can be overridden from a `.env` file next to this file.
+
+name: gastronova
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gastronova-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-gastronova}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-gastronova}
+      POSTGRES_DB: ${POSTGRES_DB:-gastronova}
+    ports:
+      # Host port 5433 by default so it never clashes with a Postgres already installed on your machine.
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [gastronova]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: gastronova-api:latest
+    container_name: gastronova-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-9000}:9000"
+    environment:
+      NODE_ENV: production
+      PORT: 9000
+      DATABASE_URL: postgres://${POSTGRES_USER:-gastronova}:${POSTGRES_PASSWORD:-gastronova}@postgres:5432/${POSTGRES_DB:-gastronova}
+      DATABASE_SSL: "false"
+
+      # ── Secrets: the defaults only exist so the stack boots locally. CHANGE THEM for any real deployment. ──
+      JWT_SECRET: ${JWT_SECRET:-local-medusa-jwt-secret-change-me-0123456789}
+      COOKIE_SECRET: ${COOKIE_SECRET:-local-medusa-cookie-secret-change-me-0123456789}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:-local-access-secret-change-me-0123456789abcdef}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-local-refresh-secret-change-me-0123456789abcdef}
+      ACCESS_TOKEN_TTL: ${ACCESS_TOKEN_TTL:-15m}
+      REFRESH_TOKEN_TTL_DAYS: ${REFRESH_TOKEN_TTL_DAYS:-7}
+      PASSWORD_RESET_TTL_MINUTES: ${PASSWORD_RESET_TTL_MINUTES:-60}
+
+      # ── HTTP security ──
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      STORE_CORS: ${STORE_CORS:-http://localhost:8000}
+      ADMIN_CORS: ${ADMIN_CORS:-http://localhost:7001}
+      AUTH_CORS: ${AUTH_CORS:-http://localhost:8000}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-300}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-20}
+
+      # ── Commerce ──
+      DEFAULT_CURRENCY_CODE: ${DEFAULT_CURRENCY_CODE:-eur}
+      LOW_STOCK_THRESHOLD: ${LOW_STOCK_THRESHOLD:-5}
+      SHIPPING_FLAT_RATE: ${SHIPPING_FLAT_RATE:-49}
+      FREE_SHIPPING_THRESHOLD: ${FREE_SHIPPING_THRESHOLD:-1500}
+
+      # ── Seed (sample GastroNova data + demo accounts). Set SEED_ON_START=false to skip. ──
+      SEED_ON_START: ${SEED_ON_START:-true}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@gastronova.test}
+      SEED_STAFF_EMAIL: ${SEED_STAFF_EMAIL:-staff@gastronova.test}
+      SEED_PASSWORD: ${SEED_PASSWORD:-Passw0rd!Gastro}
+    networks: [gastronova]
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: gastronova-pgadmin
+    profiles: ["tools"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@gastronova.test}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin:/var/lib/pgadmin
+    networks: [gastronova]
+
+volumes:
+  pgdata:
+  pgadmin:
+
+networks:
+  gastronova:
+    driver: bridge

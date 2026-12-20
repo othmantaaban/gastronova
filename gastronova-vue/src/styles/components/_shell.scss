@@ -1,0 +1,149 @@
+@use '../tokens' as *;
+
+.app-shell[data-pc-name='sidebarlayout'] {
+    background-color: var(--app-bg);
+    // height: 100svh;
+    // width: 100%;
+    // min-height: 100dvh;
+    // padding: 12px;
+    // gap: 12px;
+    // overflow: hidden;
+    // background-image:
+    //     radial-gradient(
+    //         1100px 620px at 0% 0%,
+    //         var(--app-bg-glow) 0%,
+    //         transparent 62%
+    //     ),
+    //     radial-gradient(
+    //         900px 540px at 100% 100%,
+    //         var(--app-bg-glow-secondary) 0%,
+    //         transparent 64%
+    //     );
+}
+
+// .app-shell[data-pc-name='sidebarlayout'] #app-sidebar {
+//     --p-sidebar-panel-background: var(--app-sidebar);
+//     --p-sidebar-layout-background: transparent;
+//     --p-sidebar-border-color: var(--app-border);
+//     --p-sidebar-aside-padding: 0;
+//     --p-sidebar-header-padding: 18px 16px 14px;
+//     --p-sidebar-header-gap: 11px;
+//     --p-sidebar-footer-padding: 9px 10px 10px;
+//     --p-sidebar-footer-gap: 2px;
+//     --p-sidebar-content-gap: 0;
+//     --p-sidebar-group-padding: 0;
+//     --p-sidebar-group-label-height: auto;
+//     --p-sidebar-group-label-padding: 6px 10px 7px;
+//     --p-sidebar-group-label-border-radius: 0;
+//     --p-sidebar-group-label-font-size: 10px;
+//     --p-sidebar-group-label-font-weight: 700;
+//     --p-sidebar-group-label-color: var(--app-text-subtle);
+//     --p-sidebar-menu-gap: 2px;
+//     --p-sidebar-menu-button-padding: 0;
+//     --p-sidebar-menu-button-gap: 0;
+//     --p-sidebar-menu-button-height: auto;
+//     --p-sidebar-menu-button-border-radius: var(--app-radius-small);
+//     --p-sidebar-menu-button-color: var(--app-text-muted);
+//     --p-sidebar-menu-button-focus-background: var(--app-surface-hover);
+//     --p-sidebar-menu-button-focus-color: var(--app-text);
+//     --p-sidebar-menu-button-active-background: var(--app-primary-soft);
+//     --p-sidebar-menu-button-active-color: var(--app-primary);
+//     --p-sidebar-menu-button-icon-color: var(--app-text-subtle);
+//     --p-sidebar-menu-button-icon-focus-color: var(--app-text-muted);
+//     --p-sidebar-menu-button-icon-only-width: var(--app-sidebar-collapsed);
+//     --p-sidebar-focus-ring-color: var(--app-primary);
+//     --p-sidebar-focus-ring-width: 2px;
+//     --p-sidebar-focus-ring-style: solid;
+//     --p-sidebar-focus-ring-offset: 1px;
+// }
+
+.app-shell[data-pc-name='sidebarlayout'] #app-sidebar {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.app-shell[data-pc-name='sidebarlayout'] #app-sidebar[data-variant='inset'] {
+    --p-sidebar-main-inset-background: var(--app-surface);
+}
+
+.app-shell[data-pc-name='sidebarlayout'] #app-sidebar[data-overlay] {
+    z-index: 80;
+}
+
+.app-shell[data-pc-name='sidebarlayout']
+    .app-sidebar[data-overlay]
+    .p-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: var(--app-scrim);
+    backdrop-filter: blur(2px);
+}
+
+.app-shell[data-pc-name='sidebarlayout'] .app-main[data-pc-name='sidebarmain'] {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    width: auto;
+    // overflow-x: hidden;
+    // overflow-y: auto;
+    border: 1px solid var(--app-border);
+    scroll-behavior: smooth;
+}
+
+.app-shell[data-pc-name='sidebarlayout']
+    .app-sidebar[data-variant='inset']
+    ~ .app-main[data-pc-name='sidebarmain'] {
+    margin: 0;
+    border-radius: var(--app-radius-shell);
+    box-shadow: var(--app-shadow-shell);
+    background: var(--app-surface);
+}
+
+.app-content {
+    flex: 1;
+    width: 100%;
+    max-width: var(--app-content-max);
+    margin: 0 auto;
+    padding: 26px 28px 36px;
+}
+
+@media (max-width: $bp-tablet) {
+    .app-shell[data-pc-name='sidebarlayout'] {
+        min-height: 100dvh;
+        // padding: 8px;
+        gap: 0;
+    }
+
+    .app-shell[data-pc-name='sidebarlayout']
+        .app-sidebar[data-variant='inset']
+        ~ .app-main[data-pc-name='sidebarmain'] {
+        margin: 0;
+        border-radius: 18px;
+    }
+
+    .app-content {
+        padding: 20px 18px 28px;
+    }
+}
+
+@media (max-width: $bp-mobile) {
+    .app-shell[data-pc-name='sidebarlayout'] {
+        padding: 0;
+    }
+
+    .app-shell[data-pc-name='sidebarlayout']
+        .app-sidebar[data-variant='inset']
+        ~ .app-main[data-pc-name='sidebarmain'] {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .app-content {
+        padding: 18px 14px 26px;
+    }
+}

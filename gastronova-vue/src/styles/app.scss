@@ -1,0 +1,14 @@
+@use 'sass:meta';
+@use 'tokens';
+@use 'base';
+@use 'primevue';
+@use 'components/shell';
+@use 'components/sidebar';
+@use 'components/header';
+@use 'page';
+@use 'common';
+@use 'dashboard';
+@use 'utilities';
+
+// @import "tailwindcss";
+// @import "tailwindcss-primeui";
